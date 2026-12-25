@@ -1,521 +1,343 @@
-const settings = {
-  isSplash: false, // Change this to false if you don't want Splash screen.
+// All the words on the site live here. Wrap words in **double stars** to
+// make them stand out. Edit this file, then run `npm run build`.
+
+const email = "nacdeshpande@gmail.com";
+const phone = "+91 96659 57586";
+const linkedin = "https://www.linkedin.com/in/nachiketdeshpande11/";
+const github = "https://github.com/Nachiket11";
+// To update the résumé, use "Manage versions" on the file in Google Drive: the
+// link stays the same.
+const resume =
+  "https://drive.google.com/file/d/13MHdgz5MAEpwOE6ocLIbWJMeMIk-oCq7/view?usp=sharing";
+
+// Opening screen. `scene` picks the animation, see src/site/shapes.js.
+const intro = {
+  title: "Program Manager",
+  lead:
+    "Driving cross-functional execution across AI infrastructure, manufacturing, NPI and enterprise operations.",
+  // `proof` shows when someone hovers over, taps or tabs to the name.
+  areas: [
+    {
+      name: "Program Governance",
+      proof: "KPI tracking across **700+ feature requests** and **17 dashboards** at Qualcomm",
+      scene: "plan",
+    },
+    {
+      name: "Data Center",
+      proof: "Central program management for **10+ tech teams** in Qualcomm’s data center software division",
+      scene: "racks",
+    },
+    {
+      name: "Product Operations",
+      proof: "Global operations for **4,300 clients**, led with a team of 32",
+      scene: "ops",
+    },
+    {
+      name: "New Product Introduction (NPI)",
+      proof: "Change-related delays cut by **20%** across NPI programs at Tesla",
+      scene: "npi",
+    },
+    {
+      name: "Supply Chain",
+      proof: "A **$1.2M** equipment transfer from a key supplier, handed over in 2 months",
+      scene: "supply",
+    },
+  ],
+  credentials: "PMP, Lean Six Sigma Black Belt, MS in Engineering Management from USC",
 };
 
-//SEO Related settings
-const seo = {
-  title: "Nachiket's Portfolio",
-  description: "Creating an impact with end to end products.",
-  og: {
-    title: "Nachiket Deshpande Portfolio",
-    type: "website",
-    url: "https://nachiket11.github.io/portfolio/",
-  },
+const fit = {
+  title: "Program impact",
+  roles: [
+    {
+      name: "Technical program management (TPM)",
+      results: [
+        { figure: "40%", text: "lower decision latency for VPs and Sr. Directors through SQL and Power BI traceability" },
+        { figure: "15+ hrs", text: "of PM admin saved weekly by a risk-modeling AI agent" },
+      ],
+    },
+    {
+      name: "Engineering program management (EPM)",
+      results: [
+        { figure: "$8M", text: "in opportunity cost saved through 8D root cause analysis at Tesla" },
+        { figure: "28%", text: "fewer late changes at Tata Motors, saving $50K+" },
+      ],
+    },
+    {
+      name: "Operations program management (OPM)",
+      results: [
+        { figure: "4,300", text: "clients served worldwide, leading a team of 32" },
+        { figure: "$1.2M", text: "supplier equipment transfer completed in 2 months" },
+      ],
+    },
+  ],
 };
 
-//Home Page
-const greeting = {
-  title: "Hi, I’m Nachiket",
-  logo_name: "Nachiket Deshpande",
-  nickname: "Project Manager – NPI, Quality & Ops",
-  subTitle:
-    "Turning Vision into Action - Bridging Product, Process, and People",
-  resumeLink:
-    "https://drive.google.com/file/d/1c7qHTSImS0WCCFBkq2yRNQOLF6nwxg4J/view?usp=sharing",
-  portfolio_repository: "https://github.com/Nachiket11/portfolio/",
-  githubProfile: "https://github.com/Nachiket11",
-};
-
-const socialMediaLinks = [
+const jobs = [
   {
-    name: "LinkedIn",
-    link: "https://www.linkedin.com/in/nachiketdeshpande11/",
-    fontAwesomeIcon: "fa-linkedin-in", // Reference https://fontawesome.com/icons/linkedin-in?style=brands
-    backgroundColor: "#0077B5", // Reference https://simpleicons.org/?q=linkedin
+    company: "Qualcomm",
+    url: "https://www.qualcomm.com/",
+    title: "Senior Program Analyst (Data Center AI)",
+    dates: "March 2026 – Present",
+    location: "Hyderabad, India",
+    scene: "chip",
+    summary:
+      "Central program management for the software division of Qualcomm’s Data Center AI program, driving planning, governance and executive reporting across 10+ tech teams for VP and SVP stakeholders.",
+    results: [
+      { figure: "10+", text: "tech teams reporting to the program team" },
+      { figure: "40%", text: "cut in decision latency for VPs and Sr. Directors" },
+      { figure: "15+ hrs", text: "of PM admin saved every week" },
+      { figure: "90%", text: "less time spent on documentation" },
+    ],
+    // Opening a theme also changes the particle shape to its `scene`.
+    groups: [
+      {
+        name: "Program execution and governance",
+        scene: "plan",
+        points: [
+          "Established KPI-driven tracking across **700+ feature requests** and **17 reporting dashboards**, so leadership can monitor milestone commitments, execution health and delivery risks in one place.",
+          "Architected multi-tier traceability in SQL and Power BI, from Product Requests to Feature Requests to Change Requests, reducing decision-making latency for VPs and Sr. Directors by **40%**.",
+        ],
+      },
+      {
+        name: "Cross-functional leadership",
+        scene: "hub",
+        points: [
+          "Represent the software division to VP and SVP stakeholders as part of the central program team, with **10+ tech teams** reporting in.",
+          "Coordinated engineering planning across software, infrastructure and program management, aligning milestone dependencies, resource commitments and execution priorities.",
+          "Earlier in the role, served as the sole site contact in Bangalore, linking tech teams with the PMO in Hyderabad and executives in San Diego and Santa Clara.",
+        ],
+      },
+      {
+        name: "Risk management and delivery",
+        scene: "dashboard",
+        points: [
+          "Deployed a risk-modeling AI agent that identifies Change Request blockers and prescribes mitigations, cutting weekly PM admin by **15+ hours**.",
+          "Automated “At Risk” escalations from Jira velocity trends and backlog analytics, so mitigation starts early.",
+          "Developed milestone variance, planning health and execution metrics that expose schedule deviations and delivery dependencies.",
+        ],
+      },
+      {
+        name: "Resource and capacity planning",
+        scene: "racks",
+        points: [
+          "Managed milestone-aligned infrastructure demand planning, coordinating server and bench requirements across engineering teams.",
+          "Preserved **100%** of existing team-level demand commitments during a schedule realignment, while improving visibility into weekly capacity.",
+        ],
+      },
+      {
+        name: "Automation and digital transformation",
+        scene: "chip",
+        points: [
+          "Led the move of **17 Power BI report pages** and **440 visuals** toward an integrated program management platform with executive reporting, action items, meeting tracking and automated KPIs.",
+          "Developed an AI-assisted workflow that turns unstructured Map Day discussions into project plans and execution trackers, reducing documentation time by **90%**.",
+        ],
+      },
+    ],
   },
   {
-    name: "Gmail",
-    link: "mailto:nachiketd11@gmail.com",
-    fontAwesomeIcon: "fa-google", // Reference https://fontawesome.com/icons/google?style=brands
-    backgroundColor: "#D14836", // Reference https://simpleicons.org/?q=gmail
+    company: "ABS Certifications",
+    url: "https://abscipl.com/",
+    title: "Operations Program Manager (Founder Board Member)",
+    dates: "October 2021 – March 2026",
+    location: "Pune, India",
+    scene: "globe",
+    summary:
+      "Directed global operations as a founder board member, establishing the governance, reporting and digital platform behind worldwide certification services.",
+    results: [
+      { figure: "4,300", text: "clients served worldwide" },
+      { figure: "32", text: "people led across operations" },
+      { figure: "20%", text: "faster project delivery" },
+    ],
+    points: [
+      "Directed global business operations, leading a team of 32 to deliver services to **4,300 clients** worldwide.",
+      "Orchestrated the migration of manual audit processes to a digital enterprise platform, reducing client preparation time by **20%**.",
+      "Established a standardized RACI framework across Engineering, Software and Operations, reducing decision-making latency by **3 days**.",
+      "Designed KPI dashboards for schedule, resource utilization and financial variance, cutting reporting delays by **30%**.",
+      "Improved project delivery timelines by **20%** using Agile sprints, streamlining audit planning and backlog grooming.",
+      "Built ISO 9001, 13485, 14001 and IATF certification operations across **6 countries**.",
+    ],
   },
-  // {
-  //   name: "Github",
-  //   link: "https://github.com/Nachiket11",
-  //   fontAwesomeIcon: "fa-github", // Reference https://fontawesome.com/icons/github?style=brands
-  //   backgroundColor: "#181717", // Reference https://simpleicons.org/?q=github
-  // },
+  {
+    company: "Tesla",
+    url: "https://www.tesla.com/",
+    title: "Quality Systems Intern",
+    dates: "May 2024 – August 2024",
+    location: "San Jose, USA",
+    scene: "car",
+    summary:
+      "Drove root cause analysis, change control and risk tracking across new product introduction programs.",
+    results: [
+      { figure: "$8M", text: "in opportunity cost saved" },
+      { figure: "20%", text: "fewer change-related delays" },
+      { figure: "95%", text: "on-time delivery" },
+    ],
+    points: [
+      "Led root cause analysis of the MP2XL shipping issue using 8D failure analysis, saving **$8 million** in opportunity cost.",
+      "Reduced change-related delays by **20%** by orchestrating the ECN implementation flow and updating SOPs across NPI programs.",
+      "Maintained RAID logs of project risks and dependencies, helping achieve **95%** on-time delivery.",
+      "Trained **20+ technicians** on PFMEA and 5S, raising audit readiness and reducing line-side incidents.",
+    ],
+  },
+  {
+    company: "Tata Motors",
+    url: "https://www.tatamotors.com/",
+    title: "Technical Program Manager Intern",
+    dates: "August 2021 – October 2021",
+    location: "Pune, India",
+    scene: "robot",
+    summary:
+      "Managed a supplier equipment transfer and engineering change control across the product lifecycle.",
+    results: [
+      { figure: "$1.2M", text: "equipment transfer managed" },
+      { figure: "28%", text: "fewer late changes" },
+      { figure: "$50K+", text: "saved" },
+    ],
+    points: [
+      "Decreased late changes by **28%**, saving **$50K+** through proactive lifecycle management with PLM tools (ECOs and BOMs).",
+      "Managed the **$1.2M** transfer of critical equipment from a key supplier through weekly audits and standardized tracking, completing the handover in 2 months.",
+      "Validated line processes with PFMEA, capability studies and PPAP for pre-launch quality.",
+    ],
+  },
 ];
 
+const earlier = {
+  title: "Earlier roles",
+  scene: "crane",
+  jobs: [
+    {
+      company: "Ramasa Cranes",
+      url: "https://www.linkedin.com/company/ramasa-cranes-private-limited/",
+      title: "Supply Chain Management Intern",
+      dates: "October 2020 – July 2021",
+      points: [
+        "Analyzed vendor performance and procurement lead times, reducing average sourcing delays by **18%**.",
+        "Implemented a reorder point inventory model, optimizing raw material stock and avoiding production halts.",
+        "Assisted in ERP-based tracking of purchase orders, improving visibility into order status and payment cycles.",
+      ],
+    },
+    {
+      company: "SAM Integrations",
+      url: "https://www.linkedin.com/company/sam-integration/about/",
+      title: "Quality Engineer Intern",
+      dates: "August 2020 – October 2020",
+      points: [
+        "Developed full PPAP documentation for a fuel sender component, approved by a Tier-1 automotive OEM.",
+        "Built a part-tracking and traceability system, reducing quality errors by **40%**.",
+        "Coordinated with supplier and design teams to align documentation with engineering revisions.",
+      ],
+    },
+  ],
+};
+
 const skills = {
-  data: [
+  title: "Skills and tools",
+  groups: [
     {
-      title: "Project & Program Management",
-      fileName: "FullStackImg",
-      skills: [
-        "Driving cross-functional execution across engineering, manufacturing, and supply chain to deliver high-impact projects.",
-        "Experienced in Agile, Waterfall, and Hybrid project methodologies using tools like Microsoft Project, JIRA, and Confluence.",
-        "Managing KPIs, OKRs, and risk mitigation plans to ensure on-time and in-scope delivery of NPI and quality initiatives.",
-        "Skilled in stakeholder communication, scope control, and change management from early prototyping to ramp-up.",
-      ],
-      softwareSkills: [
-        {
-          skillName: "Confluence",
-          fontAwesomeClassname: "simple-icons:confluence",
-          style: {
-            color: "#172B4D", // Official Confluence dark blue
-          },
-        },
-        {
-          skillName: "Trello",
-          fontAwesomeClassname: "simple-icons:trello",
-          style: {
-            color: "#0052CC", // Trello/Atlassian blue
-          },
-        },
-        {
-          skillName: "JIRA",
-          fontAwesomeClassname: "simple-icons:jira",
-          style: {
-            color: "#0052CC", // Jira's official brand color
-          },
-        },
-      ],
+      name: "Program management",
+      items:
+        "Project lifecycle management, governance frameworks (RACI, WBS), risk management, change management, financial forecasting, stakeholder communication, vendor management, contract negotiation, Agile, Waterfall",
     },
     {
-      title: "New Product Introduction (NPI) & Launch Readiness",
-      fileName: "CloudInfraImg",
-      skills: [
-        "Led process validation, PFMEA, and line trials for new vehicle programs, reducing late-stage changes and improving yield.",
-        "Managed Bill of Materials (BOM), Engineering Change Orders (ECO), and ramp-up tracking to support full-scale production.",
-        "Collaborated with cross-functional teams to achieve material readiness, process stability, and launch KPIs.",
-      ],
-      softwareSkills: [
-        {
-          skillName: "SAP",
-          fontAwesomeClassname: "simple-icons:sap",
-          style: {
-            color: "#0FAAFF", // SAP brand blue
-          },
-        },
-        {
-          skillName: "JIRA",
-          fontAwesomeClassname: "simple-icons:jira",
-          style: {
-            color: "#0052CC", // Jira's official brand color
-          },
-        },
-        {
-          skillName: "SPC for Excel",
-          fontAwesomeClassname: "simple-icons:microsoftexcel",
-          style: {
-            color: "#217346", // Excel green
-          },
-        },
-      ],
+      name: "Manufacturing and supply chain",
+      items:
+        "Phase gate (NPI), demand planning, MRP, MPS, BOM, FMEA, process improvement",
     },
     {
-      title: "Quality Systems & Continuous Improvement",
-      fileName: "DataScienceImg",
-      skills: [
-        "Hands-on with PPAP, APQP, SPC, and DMAIC frameworks to drive data-backed quality decisions.",
-        "Led ISO 9001 audits, CAPA implementations, and internal quality assessments across global sites.",
-        "Deployed lean systems and WCM audits to increase operational efficiency.",
-        "Deployed SPC, Gauge R&R, and control charts to stabilize processes and reduce variation in assembly lines.",
-      ],
-      softwareSkills: [
-        {
-          skillName: "SolidWorks",
-          fontAwesomeClassname: "simple-icons:dassaultsystemes",
-          style: {
-            color: "#DA042E", // SolidWorks red
-          },
-        },
-        {
-          skillName: "SPC for Excel",
-          fontAwesomeClassname: "simple-icons:microsoftexcel",
-          style: {
-            color: "#217346", // Excel green
-          },
-        },
-        {
-          skillName: "ANSYS",
-          fontAwesomeClassname: "simple-icons:ansys",
-          style: {
-            color: "#FFB71B", // ANSYS yellow
-          },
-        },
-      ],
-    },
-    {
-      title: "Data Analytics & Reporting",
-      fileName: "CloudInfraImg",
-      skills: [
-        "Created project dashboards in JIRA/Confluence and Excel to improve visibility, reporting cadence, and decision-making.",
-        "Designed analytical models for QC, inventory optimization, and product development insights.",
-        "Used tools like Power BI, SQL, and Excel to analyze production metrics and quality outcomes.",
-      ],
-      softwareSkills: [
-        {
-          skillName: "MYSQL",
-          fontAwesomeClassname: "simple-icons:mysql",
-          style: {
-            color: "#4479A1",
-          },
-        },
-        {
-          skillName: "Python",
-          fontAwesomeClassname: "simple-icons:python",
-          style: {
-            color: "#3776AB",
-          },
-        },
-        {
-          skillName: "Tableau",
-          fontAwesomeClassname: "simple-icons:tableau",
-          style: {
-            color: "#E97627",
-          },
-        },
-        {
-          skillName: "Power BI",
-          fontAwesomeClassname: "simple-icons:powerbi",
-          style: {
-            color: "#F2C811",
-          },
-        },
-      ],
+      name: "Software",
+      items:
+        "Microsoft Project, Jira, Confluence, Power BI, SQL, Power Automate, Excel, SAP, CATIA",
     },
   ],
 };
 
-// Education Page
-const competitiveSites = {
-  competitiveSites: [
-    // {
-    //   siteName: "Leetcode",
-    //   iconifyClassname: "simple-icons:leetcode",
-    //   style: {
-    //     color: "#ffa117",
-    //   },
-    //   profileLink: "https://leetcode.com/sjawale/",
-    // },
-    // {
-    //   siteName: "HackerRank",
-    //   iconifyClassname: "simple-icons:hackerrank",
-    //   style: {
-    //     color: "#2EC866",
-    //   },
-    //   profileLink: "hhttps://www.hackerrank.com/jawalesujeet10?hr_r=1",
-    // },
-    // {
-  ],
-};
-
-const degrees = {
-  degrees: [
-    {
-      title: "University of Southern California",
-      subtitle: "Master of Science in Engineering Management",
-      logo_path: "USC_logo.png",
-      alt_name: "USC",
-      duration: "2023-2025",
-      descriptions: [
-        "• Graduated in May 2025 (GPA 3.9/4)",
-        "• Focus: Project Management, New Product Development",
-        "• Courses: Engineering PRoject Management, Strategic Management of Technology and Innovation, Economic Analysis of Engineering Projects, Supply Chain Analytics, Leading and Managing Engineering Teams, Enterprise Wide Information Systems",
-      ],
-      website_link: "https://www.usc.edu/",
-    },
-    {
-      title: "Pimpri Chinchwad College of Engineering",
-      subtitle: "Bachelor of Engineering in Mechanical Engineering",
-      logo_path: "pccoe_logo1.png",
-      alt_name: "PCCOE",
-      duration: "2018-2022",
-      descriptions: [
-        "• Graduated in May 2022 (GPA: 9.7/10)",
-        "• Focus: Industrial Engineering, Quality.",
-        "• Courses: Product Design & Development, Industrial Engineering, Mechanical Systems Design, Smart Manufacturing, Energy Engineering, Mechatronics, Metrology & Quality Control, CAD, SOM, TOM, Material Science.",
-      ],
-      website_link: "http://www.pccoepune.com/",
-    },
-  ],
-};
-
-const certifications = {
-  certifications: [
-    {
-      title: "CAPM",
-      subtitle: "- PMI",
-      logo_path: "capm.png",
-      certificate_link:
-        "https://www.credly.com/badges/79950fd3-0480-4d22-bb34-be6dc94680f3/public_url",
-      alt_name: "CAPM",
-      color_code: "#fff",
-    },
-    {
-      title: "Lean Six Sigma Black Belt",
-      subtitle: "- The Council for Six Sigma Certification",
-      logo_path: "cssc.jpg",
-      certificate_link:
-        "https://drive.google.com/file/d/1w68knFdrVxBn7LZ9UJy0tum41ZxHi_WZ/view?usp=drive_link",
-      alt_name: "LSSBB",
-      color_code: "#fff",
-    },
-    {
-      title: "ISO 9001:2015 Lead Auditor",
-      subtitle: "- DNV",
-      logo_path: "dnv.png",
-      certificate_link:
-        "https://drive.google.com/file/d/1g8JvxX4IRVIzya_d-qOpRvlUAB3mzP7p/view?usp=drive_link",
-      alt_name: "Java",
-      color_code: "#fff",
-    },
-    {
-      title: "Python for Everybody",
-      subtitle: "- Charles Severance",
-      logo_path: "MICH_logo.png",
-      certificate_link:
-        "https://www.coursera.org/account/accomplishments/specialization/EZTAS3B9HT6L",
-      alt_name: "Coursera",
-      color_code: "#0C9D5899",
-    },
-    {
-      title: "Google Cloud Fundamentals: Core Infrastructure",
-      subtitle: " - Google Cloud Training",
-      logo_path: "google_cloud.png",
-      certificate_link:
-        "https://www.coursera.org/account/accomplishments/records/6HZ7QN8VQ7AH",
-      alt_name: "Coursera",
-      color_code: "#0C9D5899",
-    },
-    {
-      title:
-        "Capstone: Retrieving, Processing, and Visualizing Data with Python",
-      subtitle: "- Charles Severance",
-      logo_path: "MICH_logo.png",
-      certificate_link:
-        "https://www.coursera.org/account/accomplishments/certificate/L9DEHWW2QANY",
-      alt_name: "Coursera",
-      color_code: "#0C9D5899",
-    },
-  ],
-};
-
-// Experience Page
-const experience = {
-  title: "Experience",
-  subtitle: "Work, Internship and Volunteership",
-  description:
-    "I’ve worked in fast paced environments from global manufacturing giants to high impact startups, managing cross-functional engineering projects, launching quality systems, and leading new product introductions. These roles strengthened my ability to solve complex problems, drive continuous improvement, and deliver results under pressure.",
-  header_image_path: "experience.svg",
-  sections: [
-    {
-      title: "Work",
-      experiences: [
-        {
-          title: "TPM Quality Systems Engineering Intern",
-          company: "Tesla",
-          company_url: "https://www.tesla.com/",
-          logo_path: "tesla.jpg",
-          duration: "May 2024 - August 2024",
-          location: "Lathrop, California, US",
-          description: [
-            "Spearheaded 8D-based CAPA for recurring NPI defects using 5 Whys & fishbone analysis, cutting failure recurrence by 22%.",
-            "Conducted internal audits for NPI, change management, and inventory, driving a 22% boost in improvement initiatives.",
-            "Deployed WCM and lean dashboards via JIRA/Confluence and improved reporting cadence and process visibility by 35%.",
-            "Trained 20+ technicians on PFMEA and 5S, elevating audit readiness and reducing line-side incidents",
-          ],
-          color: "#0879bf",
-        },
-        {
-          title: "Operations Manager",
-          company: "ABS Certifications India Pvt. Ltd.",
-          company_url: "https://abscipl.com/",
-          logo_path: "ABS.jpg",
-          duration: "October 2021 - August 2023",
-          location: "Pune, Maharashtra, India",
-          description: [
-            "Built ISO 9001, 13485, 14001 & IATF certification operations across 6 countries, managing 4100+ global clients.",
-            "Enhanced overall financial sustainability by aligning pricing models with long-term revenue goals, boosting profit margins by 15%.",
-            "Implemented KPI dashboards and agile workflows, cutting project turnaround time by 15% and enhanced stakeholder alignment.",
-            "Spearheaded development of a custom ERP system, streamlining communications workflow, and cutting operational time by 65%.",
-            "Streamlined global documentation and compliance with NABCB, ensuring 100% audit success rate.",
-            "Developed risk mitigation plans with client leadership during audits, reducing deviations by 23% and improving audit success rate.",
-          ],
-          color: "#0879bf",
-        },
-        {
-          title: "TPM Intern",
-          company: "TATA Motors",
-          company_url: "https://www.tatamotors.com/",
-          logo_path: "tata.png",
-          duration: "August 2021 - October 2021",
-          location: "Pune, Maharashtra, India",
-          description: [
-            "Validated line processes with PFMEA, capability studies, and PPAP, ensuring robust pre-launch quality.",
-            "Reduced engineering change delays by 28% through BOM optimization and PLM-based ECO tracking.",
-            "Managed change requests during pilot build, ensuring revisions were validated and communicated to teams with zero delays.",
-            "Performed Gauge R&R and torque audits, enhancing data reliability and reduced process errors from 12% to 5%.",
-          ],
-          color: "#D83B01",
-        },
-        {
-          title: "Supply Chain Management Intern",
-          company: "Ramasa Cranes Pvt. Ltd.",
-          company_url:
-            "https://www.linkedin.com/company/ramasa-cranes-private-limited/",
-          logo_path: "ramasa_cranes_private_limited_logo.jpg",
-          duration: "Octrober 2020 - July 2021",
-          location: "Pune, Maharashtra, India",
-          description: [
-            "Analyzed vendor performance and procurement lead times, reducing average sourcing delays by 18%.",
-            "Implemented a reorder point inventory model, optimizing raw material stock levels and avoiding production halts.",
-            "Assisted in ERP based tracking of purchase orders, improving visibility into order status and payment cycles.",
-          ],
-          color: "#D83B01",
-        },
-        {
-          title: "Quality Engineer Intern",
-          company: "SAM Integrations India Pvt. Ltd.",
-          company_url:
-            "https://www.linkedin.com/company/sam-integration/about/",
-          logo_path: "sam_integrations_private_limited_logo.jpg",
-          duration: "August 2020 - October 2020",
-          location: "Pune, Maharashtra, India",
-          description: [
-            "Developed full PPAP documentation for Fuel Sender component successfully approved by Tier-1 automotive OEM.",
-            "Built a part-tasking and traceability system to streamline component tracking, reducing quality errors by 40%.",
-            "Coordinated with supplier and design teams to align documentation with engineering revisions and quality standards.",
-            "Participated in non-conformance resolution through dimensional audits and visual inspection methods.",
-          ],
-          color: "#D83B01",
-        },
-      ],
-    },
-    {
-      title: "Volunteerships",
-      experiences: [
-        {
-          title: "Art of Living AOL",
-          company: "AOL - Social Service",
-          company_url: "http://www.pccoepune.com/",
-          logo_path: "AOL.png",
-          duration: "August 2023 - May 2025",
-          location: "Los Angeles, California",
-          description:
-            " I organized various gatherings and meditation workshops, fostering community and personal growth. My role was pivotal in creating serene environments for attendees to explore mindfulness and inner peace.",
-          color: "#D83B01",
-        },
-        {
-          title: "Training and Placement Cell (Overall Volunteer)",
-          company: "PCCOE",
-          company_url: "http://www.pccoepune.com/",
-          logo_path: "pccoe_logo1.png",
-          duration: "June 2019 - June 2021",
-          location: "Pune, Maharashtra, India",
-          description:
-            "Managed and coordinated recruitment drives for 50+ companies by meticulously organizing and overseeing every phase of the recruitment process. This includes scheduling and conducting preliminary meetings, administering aptitude tests to assess candidates' skills, and facilitating comprehensive interviews. Worked closely with a team of volunteers to ensure all logistical aspects are handled efficiently, from the initial outreach to potential candidates through to the final panel interviews. This role involved coordinating various elements such as preparing assessment materials, arranging interview schedules, and ensuring effective communication between candidates and the recruitment team. By managing these processes, the aim was to create a seamless and efficient recruitment experience, ultimately attracting and selecting the best talent for the organization.",
-          color: "#D83B01",
-        },
-      ],
-    },
-    {
-      title: "Hobbies",
-      experiences: [
-        {
-          title: "Gym",
-          company: "",
-          logo_path: "gym_logo.jpg",
-          description:
-            "I enjoy Gyming as a sport. I spend atleast 2 hours a day in gym 5 times a week. Do a high-intensity workout and it's a good way to relax and feel good.",
-          color: "#D83B01",
-        },
-        {
-          title: "Volleyball",
-          company: "",
-          logo_path: "volleyball.jpg",
-          description:
-            "I enjoy playing Volleyball. I have participated State and National level tournaments.",
-          color: "#D83B01",
-        },
-        {
-          title: "Trekking",
-          company: "",
-          logo_path: "trekking.jpg",
-          description:
-            "Always been a Nature Lover. On weekends, I love going on long Treks with my friends. We all trek for different reasons, and sometimes for all the reasons: fun, adventure, to bond with friends, to relax, meditation, to make the commute more interesting,. The reasons are infinite.",
-          color: "#D83B01",
-        },
-      ],
-    },
-  ],
-};
-
-// Projects Page
-const projectsHeader = {
-  title: "Projects",
-  description:
-    "Through my projects, I aim on solving real world problems. My projects makes use of vast variety of latest technology tools.",
-  avatar_image_path: "projects_image.svg",
-};
-
-const publicationsHeader = {
-  title: "Publications",
-  description:
-    "I have worked on and published a few research papers and publications of my own.",
-  avatar_image_path: "projects_image.svg",
-};
-
-const publications = {
-  data: [
-    {
-      id: "MDEwOlJlcG9zaXRvcnkyNDU0NjcyNzQ=",
-      name: "Artificial Intelligence Paper",
-      createdAt: "2020-03-06T16:26:54Z",
-      description: "Paper Written on Artificial Intelligence published in xyz ",
-      url:
-        "https://www.andrewng.org/publications/building-high-level-features-using-large-scale-unsupervised-learning/",
-    },
-  ],
-};
-
-// Contact Page
-const contactPageData = {
-  contactSection: {
-    title: "Contact Me",
-    profile_image_path: "pp.png",
-    description:
-      "Open to work as a Project Manager, New Product Introduction (NPI) Engineer, or Quality Engineer.",
-    description2: "You can get in touch with me on my email :)",
+const projects = [
+  {
+    name: "Pro-Fit Smart Training Vest",
+    meta: "Product Manager, December 2024",
+    text:
+      "Piloted a training vest with ECG and IMU sensors, enhancing product functionality by **30%**. Led Agile sprint planning and prototype delivery across the hardware and app teams.",
   },
+  {
+    name: "Muesli supply chain optimization",
+    meta: "May 2024, with SAP",
+    text:
+      "Managed production of 12 muesli SKUs, streamlining MRP and MPS to generate **$6.39M**.",
+  },
+  {
+    name: "USC Housing App",
+    meta: "December 2023, with Python and Trello",
+    text:
+      "Led the project, driving risk assessment, NPV analysis and organizational change management.",
+  },
+];
 
-  addressSection: {
-    title: "Email Address",
-    subtitle: "nachiketd11@gmail.com",
-    email2: "nachiket@usc.edu",
-    avatar_image_path: "address_image.svg",
-    location_map_link: "https://goo.gl/maps/MpMqtRZytFchMkZ76",
+const certifications = [
+  {
+    name: "PMP",
+    issuer: "PMI",
+    url: "https://www.credly.com/badges/6b9b8c8d-f7ec-4d3f-a544-307f2943afb7/public_url",
   },
-  phoneSection: {
-    title: "Phone Number",
-    subtitle: "+1(213)7791785/+(91)9665957586",
+  {
+    name: "Lean Six Sigma Black Belt",
+    issuer: "The Council for Six Sigma Certification",
+    url: "https://drive.google.com/file/d/1w68knFdrVxBn7LZ9UJy0tum41ZxHi_WZ/view?usp=drive_link",
   },
+  {
+    name: "ISO 9001:2015 Lead Auditor",
+    issuer: "DNV",
+    url: "https://drive.google.com/file/d/1g8JvxX4IRVIzya_d-qOpRvlUAB3mzP7p/view?usp=drive_link",
+  },
+  {
+    name: "Google Cloud Fundamentals: Core Infrastructure",
+    issuer: "Google Cloud Training",
+    url: "https://www.coursera.org/account/accomplishments/records/6HZ7QN8VQ7AH",
+  },
+  {
+    name: "Python for Everybody",
+    issuer: "University of Michigan",
+    url: "https://www.coursera.org/account/accomplishments/specialization/EZTAS3B9HT6L",
+  },
+  {
+    name: "Capstone: Retrieving, Processing, and Visualizing Data with Python",
+    issuer: "University of Michigan",
+    url: "https://www.coursera.org/account/accomplishments/certificate/L9DEHWW2QANY",
+  },
+];
+
+const degrees = [
+  {
+    school: "University of Southern California",
+    url: "https://www.usc.edu/",
+    degree: "Master of Science, Engineering Management",
+    meta: "August 2023 – May 2025, GPA 3.9/4",
+  },
+  {
+    school: "Pimpri Chinchwad College of Engineering",
+    url: "http://www.pccoepune.com/",
+    degree: "Bachelor of Engineering, Mechanical Engineering",
+    meta: "Savitribai Phule Pune University, July 2018 – May 2022, GPA 9.7/10",
+  },
+];
+
+const contact = {
+  title: "Get in touch",
+  text: "For program management in data center, supply chain and product operations.",
 };
 
 export {
-  settings,
-  seo,
-  greeting,
-  socialMediaLinks,
+  email,
+  phone,
+  linkedin,
+  github,
+  resume,
+  intro,
+  fit,
+  jobs,
+  earlier,
   skills,
-  competitiveSites,
-  degrees,
+  projects,
   certifications,
-  experience,
-  projectsHeader,
-  publicationsHeader,
-  publications,
-  contactPageData,
+  degrees,
+  contact,
 };
