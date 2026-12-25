@@ -166,11 +166,9 @@ export default function Site() {
   const [pinned, setPinned] = useState(-1); // the area that was clicked
   const [special, setSpecial] = useState(null); // shape chosen by an open theme
   const hoverTimer = useRef(0);
-  const opening = useRef(false); // true while the signature is on screen
   const [wide] = useState(() => window.innerWidth > 900);
 
   const showArea = (i) => {
-    opening.current = false;
     areaRef.current = i;
     setArea(i);
     if (cloudRef.current) cloudRef.current.show(areas[i].scene);
@@ -220,8 +218,6 @@ export default function Site() {
     let queued = false;
     let timer = 0;
     let gone = false;
-    let signed = false;
-    let openTimer = 0;
     const nodes = sections.map((s) => document.getElementById(s.id));
 
     const read = () => {
@@ -239,8 +235,7 @@ export default function Site() {
         window.clearTimeout(hoverTimer.current);
         setActive(index);
         setSpecial(null);
-        if (index !== 0) opening.current = false;
-        if (cloud && !opening.current) cloud.show(index === 0 ? areas[areaRef.current].scene : sections[index].scene);
+        if (cloud) cloud.show(index === 0 ? areas[areaRef.current].scene : sections[index].scene);
       }
       // On phones the words scroll over the shape, so it steps back for them.
       if (cloud) {
@@ -273,29 +268,7 @@ export default function Site() {
     cloudRef.current = cloud;
     if (cloud) {
       window.__cloud = cloud;
-      // Open on the signature, then move to the first animation.
-      const begin = () => {
-        if (gone) return;
-        if (opening.current && current === 0) cloud.show(areas[areaRef.current].scene);
-        opening.current = false;
-        setCount(cloud.count);
-      };
-      const sign = () => {
-        if (gone || signed) return;
-        signed = true;
-        if (!opening.current) return begin();
-        cloud.show(textScene("Nachiket", "#e8c06f", "Agustina"));
-        openTimer = window.setTimeout(begin, 4000);
-        return undefined;
-      };
-      opening.current = !calm && window.pageYOffset < 50;
-      if (opening.current && document.fonts && document.fonts.load) {
-        document.fonts.load('200px "Agustina"', "Nachiket").then(sign, begin);
-        openTimer = window.setTimeout(sign, 1500);
-      } else {
-        opening.current = false;
-        begin();
-      }
+      setCount(cloud.count);
       // Prepare the remaining shapes one at a time while the page is idle.
       const names = areas.concat(sections).map((s) => s.scene);
       const next = () => {
@@ -315,7 +288,6 @@ export default function Site() {
     return () => {
       gone = true;
       window.clearTimeout(timer);
-      window.clearTimeout(openTimer);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("hashchange", goTo);
